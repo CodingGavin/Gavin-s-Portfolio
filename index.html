@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b18">
+<meta name="description" content="The Chronicles of Gavin — an interactive fantasy portfolio of games, stories, music and experiments.">
+<title>The Chronicles of Gavin | A Fantasy Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&display=swap');
+:root{--night:#090914;--navy:#101326;--panel:#15182b;--panel2:#1d2036;--gold:#c7a66a;--gold2:#ecd5a0;--teal:#6dbbb4;--violet:#9b83d6;--ink:#f4f0e8;--muted:#a9a8b8;--line:#a88a583f;--serif:'Cinzel',Georgia,serif;--body:'DM Sans',Arial,sans-serif;--display:'EB Garamond',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 8%,#5c4a8a22,transparent 34%),radial-gradient(ellipse at 90% 35%,#287d7820,transparent 32%),linear-gradient(180deg,#0c0c1a,#090914 65%)}
+a{color:inherit;text-decoration:none}button{font:inherit}.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;background-image:radial-gradient(1px 1px at 8% 18%,#f2dba5 50%,transparent 100%),radial-gradient(1px 1px at 76% 24%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 43% 67%,#9e8bca 50%,transparent 100%),radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 24% 88%,#d7bd82 50%,transparent 100%);background-size:370px 370px}
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 45%,#33254f 0%,#151329 42%,#080811 100%);display:grid;place-items:center;text-align:center;padding:28px;transition:opacity .9s ease,visibility .9s}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{max-width:850px;animation:riseIn 1.2s both}.sigil{width:104px;height:104px;margin:0 auto 28px;border:1px solid #d1b47788;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:44px var(--serif);box-shadow:0 0 55px #b99a4c25,inset 0 0 30px #b99a4c12;position:relative}.sigil:before,.sigil:after{content:"";position:absolute;inset:-9px;border:1px solid #c8a76633;border-radius:50%;transform:rotate(35deg)}.sigil:after{inset:-17px;transform:rotate(-35deg);border-style:dashed}
+.kicker{color:var(--teal);font-size:10px;letter-spacing:.35em;text-transform:uppercase;font-weight:700}.intro-title{font:clamp(32px,6vw,68px)/1.15 var(--serif);letter-spacing:.035em;color:var(--gold2);margin:16px 0;text-shadow:0 5px 35px #d3ae6540}.intro-title span{display:block;font-size:.55em;letter-spacing:.22em;color:#e9e0ce;margin-top:13px}.intro-quote{font:italic clamp(18px,2.5vw,25px) var(--display);color:#d0c8d9;margin:24px auto 38px}.primary-btn,.outline-btn{border:1px solid var(--gold);padding:14px 25px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:12px}.primary-btn{background:linear-gradient(120deg,#b28e50,#dfc58c);color:#171321;box-shadow:0 8px 35px #c6a45a24}.primary-btn:hover{transform:translateY(-3px);box-shadow:0 12px 42px #c6a45a45}.outline-btn{background:#ffffff06;color:var(--gold2)}.outline-btn:hover{background:#c7a66a18;transform:translateY(-2px)}
+nav{position:sticky;top:0;z-index:30;background:#0b0b18d9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav-inner{max-width:1240px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 13px var(--serif);letter-spacing:.13em;color:var(--gold2);white-space:nowrap}.brand small{display:block;font:9px var(--body);color:var(--muted);letter-spacing:.2em;margin-top:2px}.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#c7c3d0;transition:.2s}.nav-links a:hover{color:var(--gold2)}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold2);padding:8px 11px}
+main{max-width:1240px;margin:auto;padding:0 28px}.section{padding:110px 0 40px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);font-weight:700}.section-title{font:clamp(28px,4vw,43px)/1.15 var(--serif);color:var(--gold2);margin:10px 0 0}.section-intro{max-width:450px;color:var(--muted);font-size:13px;margin:0}
+.hero{min-height:690px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:65px;padding:86px 0 65px;position:relative}.hero-copy{position:relative;z-index:2}.hero-overline{font-size:10px;letter-spacing:.32em;color:var(--teal);text-transform:uppercase;font-weight:700}.hero h1{font:clamp(40px,6.2vw,76px)/1.08 var(--serif);color:var(--gold2);margin:22px 0 18px;letter-spacing:-.025em}.hero h1 em{font-style:normal;color:#f5eee0}.hero-copy p{max-width:560px;color:#bdb9c9;font:21px/1.5 var(--display);margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:38px;color:#858396;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.hero-art{height:500px;position:relative;display:grid;place-items:center}.portal{width:min(390px,85%);aspect-ratio:1;border-radius:50%;border:1px solid #c8a76865;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#6a527b4a 0%,#1c1931 45%,#0c0c19 70%);box-shadow:0 0 90px #9c7ac72a,inset 0 0 70px #9c7ac71b}.portal:before,.portal:after{content:"";position:absolute;border:1px solid #c7a66a45;border-radius:50%;inset:-22px;transform:rotate(28deg)}.portal:after{inset:-43px;transform:rotate(-28deg);border-style:dashed;opacity:.5}.portal-mark{font:clamp(100px,18vw,190px) var(--serif);color:#d8c28c;text-shadow:0 0 35px #d4b56c99;opacity:.9}.portal-caption{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px var(--serif);letter-spacing:.24em;color:var(--gold2)}.orbit{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px var(--teal);top:14%;left:16%}.orbit.two{top:74%;left:83%;width:7px;height:7px;background:var(--gold2);box-shadow:0 0 16px var(--gold2)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 22%,#6dbbb477 50%,var(--gold) 78%,transparent);opacity:.55;margin:25px 0}
+.profile-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:26px}.profile-card,.panel{background:linear-gradient(145deg,#1a1b30d9,#101222ed);border:1px solid var(--line);position:relative;box-shadow:0 18px 55px #0004}.profile-card{padding:30px;text-align:center;overflow:hidden}.profile-card:before,.panel:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff08;pointer-events:none}.portrait{width:180px;height:210px;margin:5px auto 22px;border:1px solid #b99a5e88;background:radial-gradient(ellipse at 50% 30%,#76618d,#29223f 55%,#111323);display:grid;place-items:center;position:relative;overflow:hidden}.portrait:before{content:"";position:absolute;inset:12px;border:1px solid #d8bd7b35}.portrait-silhouette{width:88px;height:130px;position:relative;filter:drop-shadow(0 0 15px #d4b66c55)}.portrait-silhouette:before{content:"";position:absolute;top:0;left:28px;width:34px;height:42px;border-radius:50% 50% 42% 42%;background:linear-gradient(120deg,#d4bd94,#77608b)}.portrait-silhouette:after{content:"";position:absolute;left:8px;bottom:0;width:72px;height:90px;clip-path:polygon(50% 0,78% 18%,100% 100%,0 100%,22% 18%);background:linear-gradient(120deg,#d0b77b,#4c4269 45%,#17172c)}.portrait-label{font-size:9px;letter-spacing:.18em;color:#a9a1b7;text-transform:uppercase}.profile-name{font:26px var(--serif);color:var(--gold2);margin:5px}.profile-class{font-size:11px;color:var(--teal);letter-spacing:.12em}.profile-level{display:inline-block;border:1px solid #c7a66a66;color:var(--gold2);font-size:9px;letter-spacing:.14em;padding:6px 10px;margin:18px 0 0;text-transform:uppercase}
+.profile-details{padding:32px}.profile-details h3{font:22px var(--serif);color:var(--gold2);margin:0 0 12px}.profile-details>p{font-size:13px;color:#b9b6c4;margin:0 0 26px;max-width:700px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{border-left:2px solid var(--teal);padding:7px 12px;background:#ffffff05}.fact b{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold2);margin-bottom:4px}.fact span{font-size:12px;color:#c4c0cc}.attributes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}.attribute{padding:17px 12px;border:1px solid var(--line);background:#111425;text-align:center}.attribute .glyph{font:25px var(--serif);color:var(--teal)}.attribute b{display:block;font:10px var(--serif);color:var(--gold2);margin:9px 0 5px}.attribute span{font-size:10px;color:var(--muted)}
+.world-shell{border:1px solid #b99b604d;background:linear-gradient(145deg,#111729,#151329 55%,#0b1220);padding:24px;position:relative;overflow:hidden}.world-shell:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#638d8a13,transparent 60%),repeating-linear-gradient(45deg,transparent 0 38px,#ffffff03 39px 40px);pointer-events:none}.map-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;position:relative}.map-heading span{font:12px var(--serif);letter-spacing:.16em;color:var(--gold2)}.map-heading small{font-size:10px;color:var(--muted)}.world-map{min-height:510px;position:relative;border:1px solid #d2b87922;background:radial-gradient(ellipse at 50% 50%,#26394a99,#12182b 58%,#101221);overflow:hidden}.map-grid{position:absolute;inset:0;opacity:.24;background-image:linear-gradient(#8c9c9b22 1px,transparent 1px),linear-gradient(90deg,#8c9c9b22 1px,transparent 1px);background-size:55px 55px}.map-path{position:absolute;inset:0;width:100%;height:100%;opacity:.6}.map-path path{fill:none;stroke:#bba36e;stroke-width:1.2;stroke-dasharray:5 8}.region-label{position:absolute;font:10px var(--serif);letter-spacing:.2em;color:#aab7b4a8;text-transform:uppercase}.loc{position:absolute;z-index:2;transform:translate(-50%,-50%);border:1px solid #c7a66a88;background:linear-gradient(145deg,#25233b,#111526);color:var(--gold2);width:76px;height:76px;display:grid;place-items:center;cursor:pointer;clip-path:polygon(50% 0,90% 18%,100% 50%,90% 82%,50% 100%,10% 82%,0 50%,10% 18%);transition:.25s;filter:drop-shadow(0 0 10px #c7a66a22)}.loc:hover,.loc:focus-visible{transform:translate(-50%,-50%) scale(1.13);background:linear-gradient(145deg,#53466d,#172b39);filter:drop-shadow(0 0 17px #c7a66a88);outline:none}.loc .loc-icon{font:25px var(--serif)}.loc small{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;font:9px var(--serif);letter-spacing:.09em;color:#eee0bd;text-shadow:0 2px 8px #000}.loc[data-id="alchemy"]{left:19%;top:26%}.loc[data-id="arena"]{left:49%;top:20%}.loc[data-id="bard"]{left:79%;top:31%}.loc[data-id="oracle"]{left:27%;top:70%}.loc[data-id="mystery"]{left:54%;top:74%}.loc[data-id="cinema"]{left:82%;top:75%}.loc[data-id="aetherium"]{left:50%;top:47%;width:92px;height:92px;background:linear-gradient(145deg,#3b3264,#162d39);box-shadow:0 0 28px #a18bdc66}.loc[data-id="workshop"]{left:13%;top:48%}.loc[data-id="workshop"] small{top:82px}.map-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:10px}.map-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 8px var(--gold)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project-card{background:linear-gradient(145deg,#1a1c31,#101322);border:1px solid var(--line);min-height:240px;padding:24px;position:relative;overflow:hidden;cursor:pointer;transition:.3s;text-align:left;color:inherit}.project-card:after{content:"";position:absolute;width:170px;height:170px;right:-85px;top:-90px;border-radius:50%;background:var(--glow,#6dbbb4);opacity:.08;filter:blur(20px);transition:.3s}.project-card:hover{transform:translateY(-5px);border-color:#c7a66a99;box-shadow:0 18px 45px #0006}.project-card:hover:after{opacity:.2}.project-top{display:flex;align-items:center;justify-content:space-between}.project-symbol{width:45px;height:45px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:23px var(--serif);background:#ffffff05}.rarity{font-size:8px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);border:1px solid #6dbbb455;padding:5px 8px}.project-card h3{font:17px var(--serif);color:var(--gold2);margin:20px 0 7px}.project-card p{font-size:11px;color:var(--muted);margin:0;max-width:330px}.project-meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:9px;color:#8f91a3;text-transform:uppercase;letter-spacing:.12em}.project-meta b{color:var(--gold2);font-size:10px}
+.media-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.cinema{padding:20px}.cinema video{display:block;width:100%;max-height:440px;background:#05050a;border:1px solid #c7a66a55}.media-caption{padding:17px 4px 0}.media-caption h3{font:20px var(--serif);color:var(--gold2);margin:0 0 6px}.media-caption p{font-size:12px;color:var(--muted);margin:0}.audio-stack{display:grid;gap:12px}.audio-item{padding:19px;background:linear-gradient(145deg,#1b1d32,#101322);border:1px solid var(--line)}.audio-item h4{font:14px var(--serif);color:var(--gold2);margin:0 0 4px}.audio-item p{font-size:10px;color:var(--muted);margin:0 0 12px}.audio-item audio{width:100%;height:34px;accent-color:var(--gold)}
+.invention-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.invention{padding:26px;display:flex;gap:18px;align-items:flex-start}.invention-icon{font:30px var(--serif);color:var(--teal);width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);flex:none}.invention h3{font:17px var(--serif);color:var(--gold2);margin:0 0 7px}.invention p{font-size:12px;color:var(--muted);margin:0 0 15px}.invention a{font-size:9px;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #6dbbb455;padding-bottom:4px}
+.modal-backdrop{position:fixed;inset:0;z-index:70;background:#05050bdc;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(620px,100%);background:linear-gradient(145deg,#22213b,#101322);border:1px solid var(--gold);padding:34px;position:relative;box-shadow:0 25px 90px #000b;animation:riseIn .25s both}.modal-close{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--gold2);font-size:24px;cursor:pointer}.modal .modal-symbol{font:36px var(--serif);color:var(--teal)}.modal h2{font:26px var(--serif);color:var(--gold2);margin:12px 0}.modal p{font-size:13px;color:#c1bdca}.modal .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.modal .modal-actions a{font-size:9px}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:38px 28px 45px;text-align:center;color:#858396;font-size:10px;letter-spacing:.1em}footer strong{display:block;font:15px var(--serif);color:var(--gold2);letter-spacing:.15em;margin-bottom:8px}
+#landbot{min-height:120px}.notice{font-size:10px;color:#88879a;margin-top:15px}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.hero{gap:25px;min-height:590px}.hero-art{height:380px}.profile-grid{grid-template-columns:1fr}.profile-card{display:grid;grid-template-columns:160px 1fr;align-items:center;text-align:left;gap:22px}.portrait{width:150px;height:175px;margin:0}.attributes{grid-template-columns:repeat(3,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:13px}.nav-links a{font-size:9px}}
+@media(max-width:650px){main{padding:0 18px}.nav-inner{padding:12px 18px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#101122;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-links a{font-size:11px}.hero{grid-template-columns:1fr;padding:65px 0 35px;gap:10px;min-height:0}.hero-art{height:290px;grid-row:1}.portal{width:230px}.portal-mark{font-size:120px}.hero-copy p{font-size:18px}.section{padding:75px 0 25px}.section-head{display:block}.section-intro{margin-top:15px}.profile-card{grid-template-columns:110px 1fr;padding:18px;gap:14px}.portrait{width:105px;height:135px}.portrait-silhouette{transform:scale(.75)}.profile-details{padding:22px}.facts{grid-template-columns:1fr}.attributes{grid-template-columns:repeat(2,1fr)}.world-shell{padding:12px}.world-map{min-height:420px}.loc{width:58px;height:58px}.loc .loc-icon{font-size:20px}.loc small{font-size:7px;top:64px}.loc[data-id="aetherium"]{width:70px;height:70px}.loc[data-id="workshop"] small{top:64px}.map-heading{align-items:flex-start;flex-direction:column}.project-grid{grid-template-columns:1fr}.media-grid,.invention-grid{grid-template-columns:1fr}.cinema{padding:12px}.invention{padding:20px}.section-title{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<section id="intro" aria-label="Welcome">
+  <div class="intro-inner">
+    <div class="sigil">✧</div>
+    <div class="kicker">A portfolio beyond the ordinary</div>
+    <h1 class="intro-title">THE CHRONICLES OF <span>GAVIN</span></h1>
+    <p class="intro-quote">“Every creation tells a story. Every idea begins a new adventure.”</p>
+    <button class="primary-btn" id="startBtn">Start your adventure <span>✦</span></button>
+    <div class="notice">Sound is off by default · Explore at your own pace</div>
+  </div>
+</section>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#home">THE CHRONICLES <small>OF GAVIN</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#profile">Character</a><a href="#world">World Map</a><a href="#projects">Quests</a><a href="#cinema">Cinema & Audio</a><a href="#inventions">Inventions</a>
+    </div>
+  </div>
+</nav>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-overline">✦ A living portfolio · An unfinished legend</div>
+    <h1>Every world<br>begins with <em>an idea.</em></h1>
+    <p>Welcome to my realm of experiments, games, stories and digital creations. Explore the projects, discover the craft, and see where curiosity leads.</p>
+    <div class="hero-actions"><a class="primary-btn" href="#world">Explore the realm <span>↗</span></a><a class="outline-btn" href="#profile">Meet the creator</a></div>
+    <div class="hero-note">Developer · AI explorer · Game creator · Storyteller</div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="portal"><div class="portal-mark">G</div><span class="portal-caption">THE CREATOR'S SIGIL</span><i class="orbit"></i><i class="orbit two"></i></div></div>
+</section>
+<div class="divider"></div>
+
+<section class="section" id="profile">
+  <div class="section-head"><div><div class="eyebrow">I · The adventurer</div><h2 class="section-title">Character Profile</h2></div><p class="section-intro">A snapshot of the creator behind the projects. This profile only includes details supplied for this portfolio.</p></div>
+  <div class="profile-grid">
+    <div class="profile-card">
+      <div class="portrait" aria-label="Fantasy portrait placeholder"><div class="portrait-silhouette"></div></div>
+      <div><div class="portrait-label">Portrait awaiting upload</div><div class="profile-name">Gavin</div><div class="profile-class">Developer · AI Explorer · Game Creator · Storyteller</div><div class="profile-level">Level · Always Evolving</div></div>
+    </div>
+    <div class="panel profile-details">
+      <h3>The Story So Far</h3>
+      <p>A curious creator exploring how code, artificial intelligence, games, music and storytelling can come together. Current creations range from interactive browser games to fantasy worlds and AI-powered experiments.</p>
+      <div class="facts">
+        <div class="fact"><b>Education</b><span>Grade 9</span></div>
+        <div class="fact"><b>Professional experience</b><span>Not provided</span></div>
+        <div class="fact"><b>Certifications</b><span>Not provided</span></div>
+        <div class="fact"><b>Achievements</b><span>Project work showcased below</span></div>
+        <div class="fact"><b>Creative interests</b><span>Game design, fantasy storytelling, music and AI</span></div>
+        <div class="fact"><b>Current focus</b><span>Building interactive digital experiences</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="attributes">
+    <div class="attribute"><div class="glyph">⌘</div><b>Intelligence</b><span>Programming & problem solving</span></div>
+    <div class="attribute"><div class="glyph">✧</div><b>Arcane knowledge</b><span>AI exploration & cybersecurity interests</span></div>
+    <div class="attribute"><div class="glyph">✎</div><b>Creativity</b><span>Game development & storytelling</span></div>
+    <div class="attribute"><div class="glyph">⚙</div><b>Engineering</b><span>Software development</span></div>
+    <div class="attribute"><div class="glyph">◇</div><b>Leadership</b><span>Collaboration & team projects</span></div>
+  </div>
+  <p class="notice">No skill scores, work history, certificates or achievement claims have been invented. Add verified details when ready.</p>
+</section>
+
+<section class="section" id="world">
+  <div class="section-head"><div><div class="eyebrow">II · The known realms</div><h2 class="section-title">Choose Your Destination</h2></div><p class="section-intro">Eight gateways lead to experiments, games and inventions. Select a location to reveal its quest.</p></div>
+  <div class="world-shell">
+    <div class="map-heading"><span>✧ THE ATLAS OF CREATION</span><small>SELECT A LOCATION TO BEGIN</small></div>
+    <div class="world-map">
+      <div class="map-grid"></div>
+      <svg class="map-path" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path d="M190 145 C260 60 360 90 490 110 S720 100 790 175 S870 330 820 420 S650 450 540 410 S320 440 270 390 S100 300 130 240 S140 190 190 145"/><path d="M190 270 C280 220 350 250 490 260 S680 260 790 310"/></svg>
+      <span class="region-label" style="left:5%;top:8%">The Verdant Reach</span><span class="region-label" style="right:5%;bottom:5%">The Outer Marches</span>
+      <button class="loc" data-id="alchemy" aria-label="Alchemy Laboratory"><span class="loc-icon">⚗</span><small>ALCHEMY LAB</small></button>
+      <button class="loc" data-id="arena" aria-label="Arena of Champions"><span class="loc-icon">♜</span><small>CHAMPIONS' ARENA</small></button>
+      <button class="loc" data-id="bard" aria-label="Bard's Chamber"><span class="loc-icon">♫</span><small>BARD'S CHAMBER</small></button>
+      <button class="loc" data-id="oracle" aria-label="Oracle's Chamber"><span class="loc-icon">◉</span><small>THE ORACLE</small></button>
+      <button class="loc" data-id="mystery" aria-label="Chamber of Mysteries"><span class="loc-icon">⌬</span><small>MYSTERIES</small></button>
+      <button class="loc" data-id="cinema" aria-label="Grand Cinema"><span class="loc-icon">▣</span><small>GRAND CINEMA</small></button>
+      <button class="loc" data-id="aetherium" aria-label="Forgotten Kingdom"><span class="loc-icon">✧</span><small>FORGOTTEN KINGDOM</small></button>
+      <button class="loc" data-id="workshop" aria-label="Inventor's Workshop"><span class="loc-icon">⚙</span><small>WORKSHOP</small></button>
+    </div>
+    <div class="map-legend"><span>Playable worlds</span><span>Creative works</span><span>AI experiments</span></div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head"><div><div class="eyebrow">III · The quest archive</div><h2 class="section-title">Projects & Expeditions</h2></div><p class="section-intro">Open a project to read its field notes, then launch the original creation.</p></div>
+  <div class="project-grid" id="projectGrid">
+    <button class="project-card" data-id="alchemy" style="--glow:#6dbbb4"><div class="project-top"><span class="project-symbol">⚗</span><span class="rarity">Rare · Game</span></div><h3>The Alchemy Laboratory</h3><p>Nature Alchemy: Pixel Realms — a browser-based nature alchemy game.</p><div class="project-meta"><span>HTML · CSS · JavaScript</span><b>Enter location ↗</b></div></button>
+    <button class="project-card" data-id="arena" style="--glow:#c7a66a"><div class="project-top"><span class="project-symbol">♜</span><span class="rarity">Epic · Game</span></div><h3>The Arena of Champions</h3><p>Football: Road to Glory — a football career game built for the browser.</p><div class="project-meta"><span>HTML · CSS · JavaScript</span><b>Enter location ↗</b></div></button>
+    <button class="project-card" data-id="bard" style="--glow:#a68bd7"><div class="project-top"><span class="project-symbol">♫</span><span class="rarity">Rare · Audio</span></div><h3>The Bard's Chamber</h3><p>Original Treblo music and ElevenLabs dialogue recordings.</p><div class="project-meta"><span>Treblo · ElevenLabs</span><b>Listen ↗</b></div></button>
+    <button class="project-card" data-id="oracle" style="--glow:#6dbbb4"><div class="project-top"><span class="project-symbol">◉</span><span class="rarity">Epic · AI</span></div><h3>The Oracle's Chamber</h3><p>D-ID Story Narrator — an AI storytelling agent.</p><div class="project-meta"><span>D-ID Studio</span><b>Consult oracle ↗</b></div></button>
+    <button class="project-card" data-id="mystery" style="--glow:#7bb9cf"><div class="project-top"><span class="project-symbol">⌬</span><span class="rarity">Rare · AI game</span></div><h3>The Chamber of Mysteries</h3><p>A character-guessing experiment connected to a Teachable Machine model.</p><div class="project-meta"><span>Teachable Machine</span><b>Test model ↗</b></div></button>
+    <button class="project-card" data-id="cinema" style="--glow:#bd8b63"><div class="project-top"><span class="project-symbol">▣</span><span class="rarity">Epic · Film</span></div><h3>The Grand Cinema</h3><p>A cinematic showcase featuring the uploaded coding movie trailer.</p><div class="project-meta"><span>Video production</span><b>Watch ↗</b></div></button>
+    <button class="project-card" data-id="aetherium" style="--glow:#9b83d6"><div class="project-top"><span class="project-symbol">✧</span><span class="rarity">Legendary · RPG</span></div><h3>The Forgotten Kingdom</h3><p>Aetherium Academy: The Vaelor Trials — a fantasy academy adventure.</p><div class="project-meta"><span>HTML · CSS · JavaScript</span><b>Play RPG ↗</b></div></button>
+    <button class="project-card" data-id="workshop" style="--glow:#6dbbb4"><div class="project-top"><span class="project-symbol">⚙</span><span class="rarity">Rare · Inventions</span></div><h3>The Inventor's Workshop</h3><p>A mobile application and an interactive chatbot experiment.</p><div class="project-meta"><span>Thunkable · Landbot</span><b>Explore ↗</b></div></button>
+  </div>
+</section>
+
+<section class="section" id="cinema">
+  <div class="section-head"><div><div class="eyebrow">IV · The sound & vision archive</div><h2 class="section-title">The Grand Cinema & Bard's Chamber</h2></div><p class="section-intro">Original uploaded media, ready to play. Nothing starts automatically.</p></div>
+  <div class="media-grid">
+    <div class="panel cinema">
+      <video controls preload="metadata" playsinline>
+        <source src="assets/coding-movie-trailer.mp4" type="video/mp4">
+        Your browser does not support this video. Try opening the MP4 from the assets folder.
+      </video>
+      <div class="media-caption"><h3>The Coding Movie Trailer</h3><p>An uploaded trailer from the creator's project archive.</p></div>
+    </div>
+    <div class="audio-stack">
+      <div class="audio-item"><h4>Awakening of Aether</h4><p>The Five Realms Unite · Treblo</p><audio controls preload="none"><source src="assets/awakening-of-aether.mp3" type="audio/mpeg"></audio></div>
+      <div class="audio-item"><h4>ElevenLabs Dialogue I</h4><p>Voice recording · Original uploaded audio</p><audio controls preload="none"><source src="assets/elevenlabs-dialogue-1.mp3" type="audio/mpeg"></audio></div>
+      <div class="audio-item"><h4>ElevenLabs Dialogue II</h4><p>Voice recording · Original uploaded audio</p><audio controls preload="none"><source src="assets/elevenlabs-dialogue-2.mp3" type="audio/mpeg"></audio></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inventions">
+  <div class="section-head"><div><div class="eyebrow">V · The artificer's wing</div><h2 class="section-title">The Inventor's Workshop</h2></div><p class="section-intro">Digital tools and AI experiments, presented as separate inventions.</p></div>
+  <div class="invention-grid">
+    <div class="panel invention"><div class="invention-icon">⌘</div><div><h3>Gavin's Application</h3><p>A mobile application project shared through Thunkable.</p><a href="https://ai.thunkable.com/copy/7316460123d05edea3b10bce6510ad30" target="_blank" rel="noopener">Open application ↗</a></div></div>
+    <div class="panel invention"><div class="invention-icon">◈</div><div><h3>Landbot Chatbot</h3><p>An embedded conversational experiment powered by Landbot.</p><a href="#chat">Open embedded chatbot ↗</a></div></div>
+  </div>
+  <div class="panel" id="chat" style="padding:26px;margin-top:18px">
+    <div class="eyebrow">A live experiment</div><h3 style="font:20px var(--serif);color:var(--gold2);margin:8px 0">Chat with the invention</h3>
+    <div id="landbot"><p class="notice">If the chat does not load, check your connection or open Landbot in a separate tab.</p></div>
+  </div>
+</section>
+
+<footer><strong>THE CHRONICLES OF GAVIN</strong>Every creation tells a story. Every idea begins a new adventure.<br><span style="display:block;margin-top:12px">A living archive · Built with HTML, CSS & JavaScript</span></footer>
+</main>
+
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="modal-symbol" id="modalSymbol">✧</div><div class="eyebrow" id="modalCategory">PROJECT</div><h2 id="modalTitle"></h2><p id="modalDescription"></p><p class="notice" id="modalTools"></p><div class="modal-actions" id="modalActions"></div></div>
+</div>
+
+<script>
+const destinations={
+alchemy:{title:"The Alchemy Laboratory",symbol:"⚗",category:"Nature Alchemy · Browser game",description:"Nature Alchemy: Pixel Realms is the uploaded HTML game. Launch the original project in a new tab to explore its playable world.",tools:"Supplied file: Coding Class Game 1, Alchemy..html",links:[["Launch the Alchemy Game","alchemy-lab.html"]]},
+arena:{title:"The Arena of Champions",symbol:"♜",category:"Football · Career game",description:"Football: Road to Glory is the uploaded browser game. Open the original game file to play.",tools:"Supplied file: football_road_to_glory (1).html",links:[["Launch Football: Road to Glory","football-road-to-glory.html"]]},
+bard:{title:"The Bard's Chamber",symbol:"♫",category:"Music & voice",description:"Listen to the uploaded Treblo track and two ElevenLabs dialogue recordings in the media archive below.",tools:"Treblo · ElevenLabs",links:[["Go to the audio archive","#cinema"]]},
+oracle:{title:"The Oracle's Chamber",symbol:"◉",category:"AI storytelling · D-ID",description:"An AI Story Narrator created using D-ID Studio. The supplied share link opens the original agent experience; embedding may depend on D-ID's sharing settings.",tools:"D-ID Studio",links:[["Open Story Narrator","https://studio.d-id.com/agents/share?id=v2_agt_2CJpamTl&utm_source=copy&key=Y2tfTFJVVmlKQjc3MjJDMWpRN3JjdUh4"]]},
+mystery:{title:"The Chamber of Mysteries",symbol:"⌬",category:"Machine learning · Character guessing",description:"A character-guessing project connected to the supplied Teachable Machine model. The link opens the model page; a separate playable HTML game URL was not supplied.",tools:"Google Teachable Machine",links:[["Open supplied model","https://teachablemachine.withgoogle.com/models/Swkq8QBa9/"]]},
+cinema:{title:"The Grand Cinema",symbol:"▣",category:"Video · Trailer",description:"The uploaded coding movie trailer is available in the built-in player in the Cinema & Audio section.",tools:"Supplied file: Coding movie trailer.mp4",links:[["Watch the trailer","#cinema"]]},
+aetherium:{title:"The Forgotten Kingdom",symbol:"✧",category:"Fantasy RPG · Aetherium Academy",description:"Aetherium Academy: The Vaelor Trials is the uploaded fantasy RPG HTML file. Launch the original game in a new tab.",tools:"Supplied file: aetherium_academy_vaelor_trials(1).html",links:[["Play The Vaelor Trials","aetherium-academy.html"]]},
+workshop:{title:"The Inventor's Workshop",symbol:"⚙",category:"Application & chatbot",description:"The supplied Thunkable application link and Landbot chatbot embed are presented as separate inventions.",tools:"Thunkable · Landbot",links:[["Open the application","https://ai.thunkable.com/copy/7316460123d05edea3b10bce6510ad30"],["Open embedded chatbot","#chat"]]}
+};
+const modal=document.getElementById('projectModal');
+function openProject(id){const p=destinations[id];if(!p)return;document.getElementById('modalSymbol').textContent=p.symbol;document.getElementById('modalCategory').textContent=p.category;document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalDescription').textContent=p.description;document.getElementById('modalTools').textContent=p.tools;const actions=document.getElementById('modalActions');actions.innerHTML='';p.links.forEach(([label,url])=>{const a=document.createElement('a');a.className='primary-btn';a.textContent=label+' ↗';a.href=url;if(url.startsWith('http')){a.target='_blank';a.rel='noopener noreferrer'}actions.appendChild(a)});modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeProject(){modal.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('click',()=>openProject(el.dataset.id)));
+document.getElementById('modalClose').addEventListener('click',closeProject);
+modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject()});
+document.getElementById('startBtn').addEventListener('click',()=>{document.getElementById('intro').classList.add('hidden');document.getElementById('home').scrollIntoView({behavior:'smooth'})});
+const menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+// Keep audio intentional: no autoplay and no sound is played until a visitor presses a media control.
+</script>
+<script type="module" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs"></script>
+<script type="module">
+  var myLandbot = new Landbot.Livechat({
+    configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3556446-EKM2TWJFCAJE9J1O/index.json',
+  });
+</script>
+</body>
+</html>
